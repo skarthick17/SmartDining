@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">Order</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+</head>
+<body class="container mt-5">
+
+<h2 th:text="${title}">Place Your Order</h2>
+
+<!-- 🔍 Search Box -->
+<form method="get" action="/order" class="row mb-4">
+    <div class="col-md-4">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Search dish..."
+               th:value="${keyword}" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+    <div class="col-md-2">
+        <a href="/order" class="btn btn-secondary w-100">Reset</a>
+    </div>
+    <div class="col-md-2">
+        <a href="/cart" class="btn btn-warning w-100">View Cart</a>
+    </div>
+    <!-- ✅ New Your Orders button -->
+    <div class="col-md-2">
+        <a href="/your-orders" class="btn btn-info w-100">Your Orders</a>
+    </div>
+</form>
+
+<!-- Menu Items -->
+<h4>Menu:</h4>
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+    <tr>
+        <th>Image</th>
+        <th>Dish</th>
+        <th>Description</th>
+        <th>Price (₹)</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${menuItems}">
+        <td>
+            <img th:if="${item.imagePath != null}"
+                 th:src="@{${item.imagePath}}"
+                 alt="Dish" width="80" height="80" class="rounded"/>
+            <img th:if="${item.imagePath == null}"
+                 src="/uploads/no-image.png"
+                 alt="No Image" width="80" height="80" class="rounded"/>
+        </td>
+        <td th:text="${item.name}"></td>
+        <td th:text="${item.description}"></td>
+        <td th:text="${item.price}"></td>
+        <td>
+            <div class="d-flex align-items-center">
+                <!-- Decrease -->
+                <form action="/cart/decrease" method="post" class="me-1">
+                    <input type="hidden" name="itemId" th:value="${item.id}" />
+                    <button type="submit" class="btn btn-danger btn-sm">-</button>
+                </form>
+
+                <!-- Current Qty (from cart) -->
+                <span class="px-2 fw-bold"
+                      th:text="${cart[item.id] != null ? cart[item.id] : 0}">0</span>
+
+                <!-- Increase -->
+                <form action="/cart/increase" method="post" class="ms-1">
+                    <input type="hidden" name="itemId" th:value="${item.id}" />
+                    <button type="submit" class="btn btn-success btn-sm">+</button>
+                </form>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

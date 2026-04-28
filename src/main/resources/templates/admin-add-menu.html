@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">Add Menu Item</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+</head>
+<body class="container mt-5">
+    <h2 th:text="${title}"></h2>
+
+    <form action="/admin/menu/add" method="post" enctype="multipart/form-data" class="mt-4">
+        <!-- Dish Name -->
+        <div class="mb-3">
+            <label class="form-label">Dish Name</label>
+            <input type="text" name="name" class="form-control" required/>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <input type="text" name="description" class="form-control"/>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-3">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" step="0.01" name="price" class="form-control" required/>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="mb-3">
+            <label class="form-label">Upload Dish Image</label>
+            <input type="file" name="imageFile" class="form-control"/>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="/admin/menu" class="btn btn-secondary">Cancel</a>
+    </form>
+</body>
+</html>
